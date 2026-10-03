@@ -35,3 +35,34 @@ def populate(connection, seed=DEFAULT_SEED):
             connection.executemany(f"INSERT INTO {table} VALUES ({placeholders})", rows)
 
 
+def create_database(path=DEFAULT_DB, seed=DEFAULT_SEED):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("xb"):
+        pass
+    try:
+        with closing(sqlite3.connect(path)) as connection:
+            populate(connection, seed)
+    except Exception:
+        path.unlink()
+        raise
+    return path
+
+
+def load(path=None, seed=DEFAULT_SEED):
+    with closing(sqlite3.connect(":memory:" if path is None else Path(path).resolve().as_uri() + "?mode=ro",
+                                 uri=path is not None)) as connection:
+        if path is None:
+            populate(connection, seed)
+        connection.row_factory = sqlite3.Row
+        return {table: [dict(row) for row in connection.execute(f"SELECT * FROM {table} ORDER BY {order}")]
+                for table, order in (("accounts", "id"), ("fx", "day, currency"), ("payments", "id"),
+                                     ("cashflows", "id"), ("scheduled", "id"), ("transfers", "id"))}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Create a fresh synthetic treasury SQLite database.")
+    parser.add_argument("--output", type=Path, default=DEFAULT_DB)
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    args = parser.parse_args()
+    print(create_database(args.output, args.seed))
