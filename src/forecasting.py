@@ -58,3 +58,12 @@ def forecast(data, as_of, scenario=BASELINE):
     return rows
 
 
+def compare(baseline, scenario):
+    lookup = {(r["day"], r["account"]): r for r in baseline}
+    rows = []
+    for row in scenario:
+        base = lookup[row["day"], row["account"]]
+        rows.append(dict(row, baseline_minor=base["closing_minor"],
+                         delta_minor=row["closing_minor"] - base["closing_minor"],
+                         delta_usd_minor=row["closing_usd_minor"] - base["closing_usd_minor"]))
+    return rows
