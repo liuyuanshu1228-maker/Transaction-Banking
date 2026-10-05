@@ -47,3 +47,8 @@ def daily_balances(data, as_of):
     return balances
 
 
+def consolidate(rows):
+    totals = defaultdict(int)
+    for row in rows:
+        totals[row["day"]] += row["closing_usd_minor"]
+    return [dict(day=day, closing_usd_minor=amount) for day, amount in sorted(totals.items())]
