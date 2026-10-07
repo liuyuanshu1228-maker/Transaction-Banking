@@ -21,3 +21,8 @@ def usd(minor):
     return f"USD {minor / 100:,.2f}"
 
 
+@st.cache_data
+def portfolio(database_revision):
+    return load(DEFAULT_DB if database_revision else None)
+
+
