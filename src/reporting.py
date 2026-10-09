@@ -54,3 +54,11 @@ def write_table(ws, headers, rows, money=(), percents=()):
         ws.column_dimensions[get_column_letter(index)].width = min(max(14, width + 3), 104)
 
 
+def write_records(ws, rows):
+    keys = list(rows[0])
+    money = {i for i, key in enumerate(keys) if key.endswith("_minor")}
+    headers = [key.removesuffix("_minor").replace("_", " ").title().replace("Usd", "USD") for key in keys]
+    values = ([row[key] / 100 if i in money else row[key] for i, key in enumerate(keys)] for row in rows)
+    write_table(ws, headers, values, money=money)
+
+
