@@ -105,3 +105,11 @@ def evaluate(segment, offer, *, adoption_pct=BASE_ADOPTION_PCT, volume_pct=100, 
                 cohort_revenue_minor=revenue, cohort_cost_minor=cost, cohort_contribution_minor=revenue - cost)
 
 
+def recommend(rows):
+    viable = [row for row in rows if row["fit"] and row["net_client_value_minor"] > 0
+              and row["per_client_fee_minor"] > row["per_client_cost_minor"]]
+    return max(viable, key=lambda row: row["net_client_value_minor"], default=None)
+
+
+def format_usd(minor):
+    return f"USD {minor / 100:,.2f}"
