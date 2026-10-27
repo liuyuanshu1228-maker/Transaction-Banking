@@ -77,3 +77,44 @@ def research_observations(cutoff, mode):
             for day, value in (("2025-01-24", start), ("2025-07-25", end)) if day <= cutoff]
 
 
+def statistics(rows):
+    return [dict(series=series, unit=UNITS[series], count=len(values),
+                 minimum=min(values), maximum=max(values), average=mean(values))
+            for series in UNITS if (values := [row["value"] for row in rows if row["series"] == series])]
+
+
+def corporate_snapshot(data, as_of):
+    balances = [row for row in daily_balances(data, as_of) if row["day"] == str(as_of)]
+    payments = payment_rows(data, as_of)
+    usd_settled = sum(row["settled_usd_minor"] for row in payments if row["currency"] == "USD")
+    return dict(balances=balances, corridors=sorted({r["corridor"] for r in payments}),
+                usd_settled_minor=usd_settled)
+
+
+def market_brief(rows, snapshot, cutoff, as_of, mode):
+    lines = ["# Industry and treasury research brief", "",
+             f"Research dataset: {mode}; publication cutoff {cutoff}.",
+             f"Fictional company: Harbor Components · synthetic ledger as of {as_of}.", "",
+             "Operating exposure covers Shanghai, Hong Kong and Singapore. Suppliers include manufacturing "
+             "vendors and freight providers; customers include regional industrial distributors.", "",
+             "## Research framework", ""]
+    lines += [f"- **{topic}.** {question} [Reference]({url})" for topic, question, url in FRAMEWORK]
+    lines += ["", "## Synthetic exposure", "",
+              f"Settled USD-denominated principal through the ledger date: USD {snapshot['usd_settled_minor']/100:,.2f}."]
+    lines += [f"- {row['region']}: {row['currency']} {row['closing_minor']/100:,.2f} cash "
+              f"(USD {row['closing_usd_minor']/100:,.2f})." for row in snapshot["balances"]]
+    lines += ["", "## Descriptive statistics", ""]
+    lines += [f"- {row['series']}: {row['count']} observations; mean {row['average']:.4f} {row['unit']}."
+              for row in statistics(rows)]
+    lines += ["", "The published series provide context. Cash, corridors and exposures come from the synthetic ledger."]
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Export a reproducible market and industry brief.")
+    parser.add_argument("--output", type=Path, default=Path("reports/industry_research_brief.md"))
+    args = parser.parse_args()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(market_brief(research_observations(SNAPSHOT, "Official snapshot"),
+                                        corporate_snapshot(load(), AS_OF), SNAPSHOT, AS_OF,
+                                        "Official snapshot"), encoding="utf-8")
