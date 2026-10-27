@@ -62,3 +62,18 @@ def csv_observations(lines, cutoff):
     return sorted(rows, key=lambda row: (row["series"], row["observed_on"]))
 
 
+def research_observations(cutoff, mode):
+    if mode == "Official snapshot":
+        return [dict(row, source_name="Federal Reserve Board", retrieved_on=RETRIEVED_ON,
+                     licensing_notes="Board material generally public domain; see disclaimer",
+                     provenance="Published observation")
+                for row in published_observations(cutoff) if row["series"] in UNITS]
+    cutoff = str(date.fromisoformat(str(cutoff)))
+    return [dict(series=series, observed_on=day, published_on=day, retrieved_on="—",
+                 unit=UNITS[series], value=Decimal(value), source_name="Educational scenario inputs",
+                 source_url="", licensing_notes="Repository terms", provenance="Synthetic assumptions")
+            for series, start, end in ((POLICY, "4.50", "4.25"), ("USD/CNY", "7.20", "7.25"),
+                                       ("USD/HKD", "7.80", "7.81"), ("USD/SGD", "1.35", "1.32"))
+            for day, value in (("2025-01-24", start), ("2025-07-25", end)) if day <= cutoff]
+
+
