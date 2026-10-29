@@ -46,3 +46,35 @@ def client_source(data, profile):
                 transfers=[])
 
 
+def assess_client(data, profile, as_of):
+    as_of = date.fromisoformat(str(as_of))
+    source = client_source(data, profile)
+    window = str(as_of - timedelta(days=29))
+    payments = [r for r in payment_rows(source, as_of)
+                if r["account"] in profile.accounts and r["instructed"] >= window]
+    measures = payment_metrics(payments)
+    corridors = defaultdict(int)
+    for row in payments:
+        corridors[row["corridor"]] += row["instructed_usd_minor"]
+    cross_currency = [r for r in payments if r["currency"] != r["account_currency"]]
+    fx_volume = sum(r["instructed_usd_minor"] for r in cross_currency)
+    projections = [r for r in forecast(source, as_of, Scenario(receipt_delay=5))
+                   if r["account"] in profile.accounts]
+    funding, buffers = defaultdict(int), 0
+    rates = rate_index(source["fx"])
+    for row in projections:
+        funding[row["day"]] += convert(row["shortfall_minor"], row["currency"], "USD", as_of, rates)
+        if row["day"] == projections[0]["day"]:
+            buffers += convert(row["buffer_minor"], row["currency"], "USD", as_of, rates)
+    collections = None
+    if "SG" in profile.accounts:
+        collections = reconciliation_summary(demo_receipts(source, as_of)[1])
+    return dict(count=measures["count"], volume_minor=measures["volume_usd_minor"],
+                fee_minor=measures["fees_usd_minor"], median_delay=measures["median_delay"],
+                exceptions=sum(r["status"] != "settled" for r in payments),
+                fx_volume_minor=fx_volume, fx_share=fx_volume / measures["volume_usd_minor"]
+                if measures["volume_usd_minor"] else 0, corridors=dict(corridors),
+                funding_path=dict(funding), peak_gap_minor=max(funding.values(), default=0),
+                buffer_minor=buffers, collections=collections)
+
+
