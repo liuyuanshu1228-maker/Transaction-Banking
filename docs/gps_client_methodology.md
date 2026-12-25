@@ -10,7 +10,7 @@ Upload CSV columns in this order for convenience. Header names determine field m
 series,observed_on,published_on,retrieved_on,unit,value,source_name,source_url,licensing_notes
 ```
 
-Use ISO dates and HTTPS URLs. Supported series are `Fed target midpoint` in `Percent per year`, plus `USD/CNY`, `USD/HKD` and `USD/SGD` in `CNY per USD`, `HKD per USD` and `SGD per USD`. Publication date determines data visibility. Uploaded provenance is user-supplied and must be checked against the source. The fallback contains synthetic inputs only. Market data provides context and does not reprice the historic synthetic ledger. The corporate scenario uses the shared 30-day forecast and the assumptions in the [market methodology](citi_methodology.md).
+Use ISO dates and HTTPS URLs. Supported series are `Fed target midpoint` in `Percent per year`, plus `USD/CNY`, `USD/HKD` and `USD/SGD` in `CNY per USD`, `HKD per USD` and `SGD per USD`. Publication date determines data visibility. Uploaded provenance is user-supplied and must be checked against the source. The fallback contains synthetic inputs only. Market data provides context and does not reprice the historic synthetic ledger. The corporate scenario uses the shared 30-day forecast and the assumptions in the [market methodology](market_methodology.md).
 
 ## Client segmentation and recommendations
 
