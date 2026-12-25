@@ -39,23 +39,19 @@ The dashboard also runs from a deterministic in-memory SQLite database when the 
 
 The [alignment review](docs/gps_alignment.md) maps the project to payment operations, liquidity, product fit and client communication. The portfolio uses synthetic records and illustrative pricing and service-time assumptions.
 
-## Citi Services portfolio extension
-
-The China Summer Analyst role emphasizes market research, macroeconomic analysis, client opportunities and product commercialisation. The two new pages exercise those responsibilities through a dated market brief and a fictional go-to-market case. [Citi role description](https://jobs.citi.com/job/shanghai/services-summer-analyst-china-2027/287/102161042768)
+## Market and product research
 
 - [Market Intelligence Brief](docs/market_intelligence_brief.md) covers selected Fed and H.10 observations plus FSB wholesale payment evidence.
 - [Product commercialisation case](docs/product_commercialisation_case.md) evaluates a marketplace collections pilot from client and provider perspectives.
 - [English client proposal](reports/client_product_proposal.pptx) is a separate, editable three-slide PowerPoint. The original treasury reports remain part of the portfolio.
 
-## Bank of America GPS relevance
-
-The portfolio demonstrates transferable work in treasury advisory, payments, working capital and commercial analysis. It is an independent educational project. [Bank of America Global Payments Solutions](https://careers.bankofamerica.com/en-us/company/organization/global-payments-solutions)
+## Research and client advisory
 
 - **Research.** Inspect dated Federal Reserve observations or import a provenance-tagged rates and FX CSV. Compare published data with the synthetic company's open exposures and cash sensitivities.
 - **Advisory.** Trace a recommendation to a seeded client cohort, a payment KPI or a stress gap. Export a seven-slide editable proposal for the selected case.
 - **Commercial analysis.** Compare client cost savings and provider contribution independently, then stress adoption before discussing payback.
 
-[Industry research brief](reports/industry_research_brief.md) · [Client treasury proposal](reports/client_treasury_proposal.pptx) · [Commercial case](reports/commercial_opportunity.md) · [Methodology](docs/gps_client_methodology.md) · [Three-minute walkthrough](docs/gps_demo.md) · [CV suggestions](docs/gps_cv.md)
+[Industry research brief](reports/industry_research_brief.md) · [Client treasury proposal](reports/client_treasury_proposal.pptx) · [Commercial case](reports/commercial_opportunity.md) · [Methodology](docs/gps_client_methodology.md) · [Three-minute walkthrough](docs/gps_demo.md) · [Project highlights](docs/project_highlights.md)
 
 AI assistance was used for coding, drafting and test development. The repository records reproducible inputs and executable checks.
 
@@ -128,11 +124,11 @@ The ledger stores integer cents and FX conversion uses Decimal with half-up cent
 
 The model uses calendar days, simplified fee schedules and fixed forecast FX. It excludes unscheduled pending instructions, live market data, holidays, correspondent routing and bank cutoffs. Results illustrate a decision workflow and contain no client data or observed savings.
 
-## 60-second interview walkthrough
+## Project overview
 
-> I built a synthetic treasury case for a company operating HKD, CNY and SGD accounts. I started with one problem: can the treasury team explain today's cash balance and identify a funding gap before it occurs? I modeled payment instructions and settlements separately, reconciled daily cash at account level and converted balances into USD using dated FX. Then I built a 30-day forecast from cash flows known on the reporting date. In the default stress case, receipt delays and higher costs reduce modeled day-30 group cash by about USD 442,000, and Singapore falls below its local operating buffer. I can trace that shortfall back to the daily movements and show the cash buffer result in Streamlit or Excel. I verified the accounting with manually checkable test cases.
+This project models a synthetic treasury case for a company operating HKD, CNY and SGD accounts. It addresses one problem: can the treasury team explain today's cash balance and identify a funding gap before it occurs? Payment instructions and settlements are modeled separately, daily cash is reconciled at account level and balances are converted into USD using dated FX. A 30-day forecast then uses only cash flows known on the reporting date. In the default stress case, receipt delays and higher costs reduce modeled day-30 group cash by about USD 442,000, and Singapore falls below its local operating buffer. That shortfall can be traced back to the daily movements in Streamlit or Excel, and the accounting is verified with manually checkable test cases.
 
-## CV bullet options
+## Key features
 
 - Built a Python, SQLite and Streamlit treasury analytics portfolio using 210 days of reproducible synthetic data across three APAC operating accounts.
 - Implemented settlement-date cash reconciliation, multi-currency USD rollups, and a 30-day liquidity stress model for timing, expense and pricing shocks.

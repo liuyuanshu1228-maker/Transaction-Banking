@@ -1,6 +1,6 @@
 # Global Payments Solutions portfolio alignment
 
-The [Singapore Global Payments Solutions internship posting](https://apply.careers.hsbc.com/emergingtalent/job/Singapore-Transaction-Banking-Global-Payments-Solutions-Internship-018983/1371071357?feedId=434057) emphasizes identifying client needs, product fit, liquidity, payment innovation, control awareness and clear communication.
+This review covers client needs, product fit, liquidity, payment innovation, control awareness and clear communication.
 
 | Responsibility | Baseline evidence | Portfolio gap |
 | --- | --- | --- |
